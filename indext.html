@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soil Interpretation System</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f4f7f6;
+    }
+
+    header {
+        background: green;
+        color: white;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .tabs {
+        display: flex;
+        justify-content: center;
+        background: #333;
+    }
+
+    .tabs button {
+        padding: 14px 20px;
+        border: none;
+        background: #333;
+        color: white;
+        cursor: pointer;
+    }
+
+    .tabs button:hover {
+        background: green;
+    }
+
+    .content {
+        display: none;
+        padding: 20px;
+    }
+
+    .active {
+        display: block;
+    }
+
+    h2 {
+        color: green;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Soil Interpretation System</h1>
+    <p>Welcome Farmer</p>
+</header>
+
+<div class="tabs">
+    <button onclick="openTab('ph')">pH Interpretation</button>
+    <button onclick="openTab('fertility')">Fertility Interpretation</button>
+    <button onclick="openTab('help')">Help Menu</button>
+</div>
+
+<!-- PH TAB -->
+<div id="ph" class="content active">
+    <h2>🌱 Understanding Soil pH</h2>
+    <p>Soil pH measures how acidic or alkaline the soil is.</p>
+
+    <h3>🔴 pH 1–2 (Extremely Acidic)</h3>
+    <p>Severe nutrient deficiency, poor roots.</p>
+    <p><b>Action:</b> Apply lime, avoid planting.</p>
+
+    <h3>🟠 pH 3–4 (Acidic)</h3>
+    <p>Poor growth and nutrient uptake.</p>
+    <p><b>Action:</b> Add lime and compost.</p>
+
+    <h3>🟡 pH 5 (Slightly Acidic)</h3>
+    <p>Acceptable but needs improvement.</p>
+    <p><b>Action:</b> Small lime application.</p>
+
+    <h3>🟢 pH 6–7 (Ideal)</h3>
+    <p>Best for most crops.</p>
+    <p><b>Action:</b> Maintain soil.</p>
+
+    <h3>🔵 pH 8–9 (Alkaline)</h3>
+    <p>Nutrient deficiency may occur.</p>
+    <p><b>Action:</b> Add organic matter or sulfur.</p>
+</div>
+
+<!-- FERTILITY TAB -->
+<div id="fertility" class="content">
+    <h2>🌱 Soil Fertility (NPK)</h2>
+
+    <h3>🔴 Low Fertility</h3>
+    <p>Nutrients are too low.</p>
+    <ul>
+        <li>Poor leaves</li>
+        <li>Weak roots</li>
+    </ul>
+    <p><b>Action:</b> Add fertilizer and compost.</p>
+
+    <h3>🟢 Ideal Fertility</h3>
+    <p>Balanced nutrients.</p>
+    <ul>
+        <li>Healthy plants</li>
+        <li>High yield</li>
+    </ul>
+    <p><b>Action:</b> Maintain soil.</p>
+
+    <h3>🔵 Excess Fertility</h3>
+    <p>Too many nutrients.</p>
+    <ul>
+        <li>Root damage</li>
+        <li>Pollution risk</li>
+    </ul>
+    <p><b>Action:</b> Reduce fertilizer.</p>
+</div>
+
+<!-- HELP TAB -->
+<div id="help" class="content">
+    <h2>🧑‍🌾 How to Use the System</h2>
+
+    <ol>
+        <li>Prepare soil (slightly moist)</li>
+        <li>Insert sensor</li>
+        <li>Turn on device</li>
+        <li>Read pH & fertility values</li>
+        <li>Use website for interpretation</li>
+    </ol>
+
+    <h3>Important Tips</h3>
+    <ul>
+        <li>Clean probes after use</li>
+        <li>Avoid hard soil</li>
+        <li>Store in dry place</li>
+    </ul>
+</div>
+
+<script>
+function openTab(tabId) {
+    let tabs = document.getElementsByClassName("content");
+    for (let i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove("active");
+    }
+    document.getElementById(tabId).classList.add("active");
+}
+</script>
+
+</body>
+</html>
